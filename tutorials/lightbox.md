@@ -1,37 +1,25 @@
 # Image Gallery w/ Lightbox
 
-Absolutely! Here's the revised version of the lightbox gallery tutorial with your preferences:
+Click a thumbnail to see a larger version of the image over the gallery. Click Close to return to the gallery.
 
-## Lightbox Gallery with Vanilla JS (Updated)
+## 1. Build the gallery
 
-This tutorial will guide you through building a simple lightbox gallery for your portfolio website using vanilla JavaScript, utilizing `document.querySelector` and `for-of` loops for element collections.
-
-**Prerequisites:**
-
-* Basic HTML and CSS knowledge (including selectors)
-* Understanding of DOM manipulation in JavaScript (e.g., `querySelector`, `addEventListener`, `for-of` loops)
-
-**Let's get started!**
-
-**1. HTML Structure:**
-
-Create a section for your gallery containing individual image elements:
+Put your thumbnails in a gallery section. Add a container for the enlarged image and the Close button. Start the container with the class `hidden` so the CSS can hide it when the page loads.
 
 ```html
 <section class="gallery">
   <img src="image1.jpg" alt="Image 1">
   <img src="image2.jpg" alt="Image 2">
   <img src="image3.jpg" alt="Image 3">
-  ...
 </section>
 
-<div id="lightbox" style="display: none;">
+<div id="lightbox" class="hidden">
   <img id="lightbox-image" src="" alt="">
   <button id="lightbox-close">Close</button>
 </div>
 ```
 
-**2. CSS Styling:**
+## 2. Style the gallery and overlay
 
 Style your gallery section and images as desired. You can add a border, spacing, and adjust image size.
 
@@ -60,13 +48,20 @@ Style your gallery section and images as desired. You can add a border, spacing,
   justify-content: center;
   align-items: center;
 }
+
+#lightbox.hidden {
+  display: none;
+}
+
+#lightbox-image {
+  max-width: 90vw;
+  max-height: 90vh;
+}
 ```
 
-**3. JavaScript Script:**
+## 3. Open and close the lightbox with JavaScript
 
-1. **Access Lightbox and Image Elements:**
-
-Instead of using `document.getElementById`, we can use `document.querySelector`:
+Use `document.querySelector()` to find the overlay, its image, and the Close button. The selector `#lightbox` matches the element with `id="lightbox"`.
 
 ```javascript
 const lightbox = document.querySelector('#lightbox');
@@ -74,52 +69,42 @@ const lightboxImage = document.querySelector('#lightbox-image');
 const closeButton = document.querySelector('#lightbox-close');
 ```
 
-2. **Add Event Listeners to Gallery Images:**
-
-Loop through each image in the gallery using a `for-of` loop and add a click event listener:
+Use `document.querySelectorAll('.gallery img')` to find all the thumbnails. Loop through those images and tell the browser to run `openLightbox` when one is clicked.
 
 ```javascript
-var galleryImages = document.querySelectorAll('.gallery img');
+const galleryImages = document.querySelectorAll('.gallery img');
 
 for (const image of galleryImages) {
   image.addEventListener('click', openLightbox);
 }
 ```
 
-3. **Open Lightbox Function:**
-
-Similar to the previous version, this function sets the lightbox image source and displays it:
+When someone clicks a thumbnail, `event.target` is the image they clicked. Copy its source and alt text to the lightbox image, then remove the `hidden` class to reveal the overlay.
 
 ```javascript
 function openLightbox(event) {
   const clickedImage = event.target;
   lightboxImage.src = clickedImage.src;
-  lightbox.classList.add('visible')
-  lightbox.classList.remove('hidden')
+  lightboxImage.alt = clickedImage.alt;
+  lightbox.classList.remove('hidden');
 }
 ```
 
-4. **Close Lightbox Function:**
-
-This function hides the lightbox and clears the image source:
+When someone clicks Close, add `hidden` back to the overlay.
 
 ```javascript
 closeButton.addEventListener('click', closeLightbox);
 
 function closeLightbox() {
-  lightbox.classList.remove('visible')
-  lightbox.classList.add('hidden')
-  lightboxImage.src = '';
+  lightbox.classList.add('hidden');
 }
 ```
 
-**Congratulations!** You've successfully built a lightbox gallery using `document.querySelector` and `for-of` loops. Remember to replace the placeholder image paths with your own!
+Replace the sample paths and alt text with your own. Open two different images and close each one to check that the overlay shows the image you clicked.
 
 ## Complete Working Example
-Check out the working example below -- to get this all working in my code editor, I've inlined
-the style and script elements which you would have in separate `script.js` and `style.css` files
-in a real project.
 
+The example below adds a fade to the overlay. The click handlers still show and hide it by removing and restoring the `hidden` class.
 
 {%capture css %}
 .gallery {
@@ -146,9 +131,7 @@ in a real project.
   background-color: rgba(0, 0, 0, 0.7);
   display: grid;
   place-content: center; 
-  transition: opacity 300ms;     
-}
-#lightbox.visible {
+  transition: opacity 300ms, visibility 300ms;
   visibility: visible;
   opacity: 1;
   pointer-events: all;
@@ -200,7 +183,7 @@ in a real project.
 </div>
 {%endcapture%}
 {%capture js %}
-var galleryImages = document.querySelectorAll('.gallery img');
+const galleryImages = document.querySelectorAll('.gallery img');
 var lightbox = document.querySelector('#lightbox');
 var lightboxImage = document.querySelector('#lightbox-image');
 var closeButton = document.querySelector('#lightbox-close');
@@ -212,7 +195,7 @@ for (let image of galleryImages) {
 function openLightbox(event) {
   const clickedImage = event.target;    
   lightboxImage.src = clickedImage.src;
-  lightbox.classList.add('visible');
+  lightboxImage.alt = clickedImage.alt;
   lightbox.classList.remove('hidden');
 }
 
@@ -220,8 +203,6 @@ closeButton.addEventListener('click', closeLightbox);
 
 function closeLightbox() {
   lightbox.classList.add('hidden');
-  lightbox.classList.remove('visible');
-  lightboxImage.src = '';
 }
 
 
@@ -229,4 +210,4 @@ function closeLightbox() {
 {% include editor3.html html=html js=js css=css startTab="js" height="600px" %}
 
 ## Credits
-This tutorial was generated with the help of Google Bard -- thanks Large Language Model!
+The original draft of this tutorial used Google Bard.

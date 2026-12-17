@@ -7,7 +7,7 @@ In this lesson, we will create a simple modal dialog using vanilla JavaScript, f
 
 ## Step 1: HTML Structure for the Modal
 
-First, let's set up our HTML. There will be two parts of the "modal" -- the dialog itself, which you typically want near the top level of your HTML to avoid problems with nested layers, and then the "trigger" that the user interacts with to open the dialog. Both of these can be styled later, but to begin with, let's link them together. I'll use a common pattern where I use an internal link for my element  -- that way in a non-javascript environment, my "modal" will still work.
+Use a link to open the dialog. Set its `href` to `#my-modal` to match the dialog's `id="my-modal"`. The click handler will use that `href` to find the right dialog. Put the dialog near the top level of your HTML so it can sit above the rest of the page.
 
 Here's a bare-bones example with the three elements we'll need: an open trigger, a dialog, and a close button.
 
@@ -74,9 +74,9 @@ Next, we'll need to add JavaScript to do the following:
 1. Find all links in our page with the class "modal-trigger"
 2. Attach a "click handler" to them to run JavaScript
 3. When the user clicks, find the associated modal dialog.
-4. Trigger an "active" class on the modal dialog.
+4. Set the dialog's `display` to `block` to reveal it. Set it back to `none` when the user closes it.
 
-Here's the basics:
+The click handler uses the link's `href` to find the dialog. The close button uses `closest()` to find the dialog it sits inside.
 
 ```js
 // Attach click handlers to all modal triggers

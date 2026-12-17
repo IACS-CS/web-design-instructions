@@ -14,18 +14,19 @@ The core concept here is that we can run any **function** we like after any **de
 
 That's a lot of steps, so we'll break it down.
 
-Step 1:
-Define our letter adder...
+## Type one letter at a time
+
+Call `addNextLetter()` from the previous lesson. If there are more letters to type, use `setTimeout()` to call the same function again in 300 milliseconds.
 
 ```javascript
 let magicEl = document.querySelector('#magic-text');
 let targetText = 'Hello World: I am magically typing';
-function typeHelloOntimer () {
+function typeHelloOnTimer () {
   // Add the next letter...
   addNextLetter(magicEl,targetText);
   // If our text isn't a match yet, keep adding...
   if (magicEl.textContent !== targetText) {
-    setInterval(300, typeHelloOnTimer);
+    setTimeout(typeHelloOnTimer, 300);
   }
 }
 

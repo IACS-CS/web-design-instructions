@@ -1,8 +1,6 @@
 ## Step 3: Add some JavaScript to the links!
 
-By default, links with a hashtag will jump to the anchor
-which is why this page works without any javascript. But our goal is to hide the content we're not using and
-show only the content we are looking at at a given moment.
+In the first lesson, each link jumped to its matching section. The CSS from the second lesson hides inactive sections. Now the click handler will move the `active` class to the link and section the visitor selects.
 
 We're going to add a function to each link which grabs the section in question and adds the active class.
 
@@ -109,8 +107,7 @@ the content.
 }
 ```
 
-Finally, instead of the `display: none`, `display : block` transition we initially did on our sections, we can improve it so that new elements fade in and the 
-old ones drop away.
+To fade between sections, remove the two `display` rules that hide and show sections in the previous lesson. Use `opacity` to control the fade and `visibility` to keep hidden content out of the keyboard tab order.
 
 First, we'll need to absolute position the elements
 on top of one another.
@@ -143,16 +140,18 @@ on top of one another.
  ```css
  /* Make all sections invisible by default */
  section {
-   opacity: 0; /* see through */   
+   opacity: 0; /* see through */
+   visibility: hidden;
    /* This makes it so we don't absorb mouse events
    by mistake -- a good practice is to always add
    pointer-events: none if you are setting opacity
    to 0 */
    pointer-events: none;
-   transition: all 500ms;
+   transition: opacity 500ms, visibility 500ms;
  }
  section.active {
    opacity : 1;
+   visibility: visible;
    pointer-events: all; 
  }
 

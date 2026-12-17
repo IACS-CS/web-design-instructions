@@ -158,11 +158,7 @@ There are a few concepts we'll have to learn for this, including...
 
 ## Adding content with JavaScript
 
-Our first step is knowing how to add characters with JavaScript. You may recall that you can update either
-`innerHTML` or `textContent` from an element you have in JavaScript to modify its contents. We'll use `textContent` as
-its better practice and safer to use (you won't have to worry about special characters in HTML that way).
-
-If we just want to set full text, we begin with:
+Set an element's `textContent` to replace the text it displays. The browser treats your string as plain text, so even characters like `<` appear as written.
 
 ```javascript
 element.textContent = 'Hello World';

@@ -52,16 +52,16 @@ To do this, we can use CSS classes to hide sections that aren't active and to sh
 
 We will use the class `active` to indicate both which link is active and which section is active.
 
-*Update* your HTML as follows, adding `class="active"` to the link to Section 1 and to Section 1 itself (you're not copying and pasting the code below, but changing the existing code):
+Add `class="active"` to your existing Section 1 link and to the Section 1 element. Keep the link's `href` and the section's `id` so they still match.
 ```html
 <ul>
   <li >
-    <a href="#Secton1" class="active">Section 1</a>
+    <a href="#section1" class="active">Section 1</a>
   </li>
   ...
 </ul>
 <main>
-  <section class="active">
+  <section id="section1" class="active">
     ...
   </section>
   ...

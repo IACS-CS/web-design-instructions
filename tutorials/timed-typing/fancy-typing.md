@@ -7,9 +7,7 @@ Ok, in this last step, we will add some finishing touches to our typed-text feat
 
 ## First Up: Structuring my HTML
 
-Rather than having the content of our webpage sitting in JavaScript as code, it would be more elegant to have our HTML list the things we want to be "typed" on the page -- then the JavaScript takes care of the cool presentation, but if JS fails, or if a computer is using a screen reader for a blind user, a user can still access the content as a plain list.
-
-Given that, I'm going to recommend structuring my content like this, which captures the *meaning* in the HTML.
+Put the phrases you want to type in an HTML list. JavaScript will read each phrase from the list and display it in the span with `id="magic-text"`.
 ```html
 <table class="console">
   <tr>
@@ -45,8 +43,7 @@ Let's step through those elements one at a time:
 }
 ```
 
-Ok, that was easy. Next up, I'll update my typeHelloOnTimer
-function to type the currently active element: 
+Update `typeOnTimer()` to read its target text from the list item with the `active` class.
 
 ```javascript
 
